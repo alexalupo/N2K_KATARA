@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Owner console · Crowd cleaning with disclosure control</title><link rel="stylesheet" href="/static/app.css"></head>
+<body>
+<header class="top"><div><h1>Crowd cleaning with disclosure control</h1>
+<p class="muted" style="margin:0">Owner console. Decide what workers may see, check the tradeoff, then run a job.</p></div>
+<a href="/worker" target="_blank" rel="noopener">Open the worker page</a></header>
+<div class="layout">
+<aside class="side">
+ <div class="group"><h3>Data</h3><select id="dataset" aria-label="Dataset"></select><p id="dsnote" class="muted small"></p></div>
+ <div class="group"><h3>Which columns are sensitive?</h3><div id="cols"></div></div>
+ <div class="group"><h3>How much do workers see?</h3>
+  <label class="opt"><input type="radio" name="ctx" value="all" checked><span><span class="name">Everything in the rows</span><br><span class="muted small">What KATARA does today.</span></span></label>
+  <label class="opt"><input type="radio" name="ctx" value="mask_sensitive"><span><span class="name">Everything except the sensitive columns</span><br><span class="muted small">Workers can still check how the other columns relate.</span></span></label>
+  <label class="opt"><input type="radio" name="ctx" value="minimal"><span><span class="name">Only the columns each question asks about</span><br><span class="muted small">The least a question can show.</span></span></label></div>
+ <div class="group"><label class="opt"><input type="checkbox" id="skip"><span><span class="name">Never ask workers about sensitive columns</span><br><span class="muted small">Questions that need one are decided from the knowledge base or left unchecked.</span></span></label></div>
+ <div class="group"><h3>Limit per worker</h3>
+  <p><label>Most sensitive cells one worker may see<br><input type="number" id="budget" min="1" placeholder="no limit"></label></p>
+  <p><label>Workers in the pool<br><input type="number" id="pool" value="8" min="3" max="20"></label></p></div>
+ <div class="group"><h3>Run it</h3>
+  <p><label>People answering each question<br><select id="hv"><option value="1">1 (the rest simulated)</option><option value="2">2</option><option value="3">3</option></select></label></p>
+  <button class="primary" id="start">Start cleaning job</button>
+  <p class="muted small" style="margin-top:.6rem">Open the worker page in another tab and answer as Worker 1.</p></div>
+</aside>
+<main class="main">
+ <section class="section"><h2>What a worker would see</h2><p id="wv-q" class="small"></p><ol id="wv-opts" class="opts small"></ol>
+  <div class="pair"><div class="view"><h3>Plain KATARA</h3><div id="wv-plain"></div></div><div class="view"><h3>Your settings</h3><div id="wv-yours"></div></div></div>
+  <div class="legend"><span><i style="background:var(--redact)"></i>withheld from workers</span><span><i style="background:var(--sens)"></i>sensitive and shown</span><span><i style="box-shadow:inset 0 -3px 0 var(--accent);background:#eef1f6"></i>the column(s) the question is about</span></div>
+  <p id="wv-fact" class="small" style="margin-top:.8rem"></p></section>
+ <section class="section"><h2>The tradeoff</h2>
+  <p class="small muted">Each point is a way of running the same job. Further left means workers learn less about sensitive values; higher means more errors are caught.</p>
+  <p class="small"><strong>Adversary</strong> <label class="opt" style="display:inline-flex;margin:0 0 0 .6rem"><input type="radio" name="adv" value="weak"><span>reads only what workers were shown</span></label>
+   <label class="opt" style="display:inline-flex;margin:0 0 0 .8rem"><input type="radio" name="adv" value="infer" checked><span>also infers from public knowledge</span></label></p>
+  <div class="twocol"><div id="chart"></div><div id="metrics"></div></div>
+  <p class="small muted" id="est-note"></p></section>
+ <section class="section" id="jobsec"><h2>Cleaning job</h2><div id="job"><p class="muted">No job has been started.</p></div></section>
+</main></div>
+<script src="/static/owner.js"></script></body></html>
