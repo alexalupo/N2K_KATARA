@@ -44,7 +44,7 @@ was found, so this follows the paper's methodology. Pure Python standard library
 - Repair: instance graphs of the pattern in the KB, inverted lists on (column, value), cost = number of changed cells, k cheapest graphs.
 - Metrics: pattern precision/recall with partial credit 1/(s+1) for super-types; repair counted correct if the ground truth is in the top-k.
 
-## Where it differs from the paper (say so in your report)
+## Where it differs from the paper
 
 - Exact string matching (paper: Lucene string similarity, threshold 0.7). Dictionary KB (paper: Jena/SPARQL over Yago and DBpedia). No sub-property reasoning.
 - Brute-force enumeration of patterns from the top 4 candidates per variable instead of rank-join (rank-join yields the same top-k; it is only faster).
