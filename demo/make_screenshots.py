@@ -13,7 +13,7 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE)); sys.path.insert(0, HERE)
-import server                                    # noqa: E402
+import demo.server as server                                    # noqa: E402
 from playwright.sync_api import sync_playwright  # noqa: E402
 
 OUT = os.path.join(HERE, "shots"); os.makedirs(OUT, exist_ok=True)

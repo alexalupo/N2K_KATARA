@@ -1,7 +1,8 @@
 import random
 import unittest
 
-from katara import attacks, disclosure
+from katara import disclosure
+from katara import attacks
 from katara.config import Config
 from katara.kb import KnowledgeBase
 from katara.patterns import Pattern
